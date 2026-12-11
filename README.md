@@ -1,6 +1,6 @@
 <div align="center">
 ​<!-- Animated Linux Terminal Banner (Upload terminal-banner.svg to your repo root) -->
-<img src="./terminal-banner.svg" alt="@hasyim56 - Terminal" width="100%" />
+<img src="./Animated-Terminal-Linux-Banner.svg" alt="@hasyim56 - Terminal" width="100%" />
 ​<!-- Compact Dark Translucent Stacked Header & Social Card Connected Directly Below Terminal -->
 <table width="100%" cellpadding="14" cellspacing="0" bgcolor="#0d1117">
 <tr>
