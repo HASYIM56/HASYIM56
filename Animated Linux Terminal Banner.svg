@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 470" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg-window { fill: #090909; stroke: #252525; stroke-width: 1.5; }
+      .bg-header { fill: #151515; }
+      .border-line { stroke: #292929; stroke-width: 1; }
+      .footer-line { stroke: #222222; stroke-width: 1; }
+      .font-mono { font-family: "Courier New", Courier, monospace; }
+      .header-title { fill: #777777; font-size: 10px; letter-spacing: 1px; text-anchor: middle; }
+      .brand { fill: #e94b4b; font-size: 17px; font-weight: bold; letter-spacing: 2px; }
+      .sub { fill: #555555; font-size: 10px; }
+      .prompt { fill: #e94b4b; font-size: 12px; }
+      .command { fill: #f0aaaa; font-size: 12px; }
+      .info { fill: #888888; font-size: 12px; }
+      .success { fill: #48d879; font-size: 12px; }
+      .footer-text { fill: #555555; font-size: 9px; }
+      .footer-online { fill: #48d879; font-size: 9px; }
+
+      /* Line reveal animations matching JS timing */
+      .line-1 { opacity: 0; animation: fadeIn 0.35s ease forwards 0.6s; }
+      .line-2 { opacity: 0; animation: fadeIn 0.2s ease forwards 1.3s; }
+      .cmd-1  { stroke-dasharray: 200; animation: type1 0.8s steps(16, end) forwards 1.3s; }
+      .load-1-lbl { opacity: 0; animation: fadeIn 0.2s ease forwards 2.3s, fadeOut 0.1s ease forwards 3.6s; }
+      .load-1-done { opacity: 0; animation: fadeIn 0.2s ease forwards 3.6s; }
+      .bar-1  { width: 0px; animation: fillBar 1.1s ease forwards 2.4s; }
+      .ok-1   { opacity: 0; animation: fadeIn 0.35s ease forwards 3.7s; }
+
+      .line-3 { opacity: 0; animation: fadeIn 0.2s ease forwards 4.1s; }
+      .cmd-2  { animation: type2 1.0s steps(21, end) forwards 4.1s; }
+      .load-2-lbl { opacity: 0; animation: fadeIn 0.2s ease forwards 5.3s, fadeOut 0.1s ease forwards 6.6s; }
+      .load-2-done { opacity: 0; animation: fadeIn 0.2s ease forwards 6.6s; }
+      .bar-2  { width: 0px; animation: fillBar 1.1s ease forwards 5.4s; }
+      .ok-2   { opacity: 0; animation: fadeIn 0.35s ease forwards 6.7s; }
+
+      .line-4 { opacity: 0; animation: fadeIn 0.2s ease forwards 7.1s; }
+      .cmd-3  { animation: type3 1.2s steps(27, end) forwards 7.1s; }
+      .load-3-lbl { opacity: 0; animation: fadeIn 0.2s ease forwards 8.5s, fadeOut 0.1s ease forwards 9.8s; }
+      .load-3-done { opacity: 0; animation: fadeIn 0.2s ease forwards 9.8s; }
+      .bar-3  { width: 0px; animation: fillBar 1.1s ease forwards 8.6s; }
+      .ok-3   { opacity: 0; animation: fadeIn 0.35s ease forwards 9.9s; }
+
+      .line-5 { opacity: 0; animation: fadeIn 0.2s ease forwards 10.4s; }
+      .cmd-4  { animation: type4 0.6s steps(12, end) forwards 10.4s; }
+      .out-1  { opacity: 0; animation: fadeIn 0.3s ease forwards 11.2s; }
+      .out-2  { opacity: 0; animation: fadeIn 0.3s ease forwards 11.35s; }
+      .out-3  { opacity: 0; animation: fadeIn 0.3s ease forwards 11.5s; }
+      .out-4  { opacity: 0; animation: fadeIn 0.3s ease forwards 11.65s; }
+
+      .out-5  { opacity: 0; animation: fadeIn 0.3s ease forwards 12.15s; }
+      .out-6  { opacity: 0; animation: fadeIn 0.3s ease forwards 12.3s; }
+      .out-7  { opacity: 0; animation: fadeIn 0.3s ease forwards 12.45s; }
+
+      .cursor {
+        fill: #48d879;
+        animation: blink 0.7s infinite, hideCursor 0.1s forwards 12.5s;
+      }
+
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fadeOut { to { opacity: 0; } }
+      @keyframes fillBar { from { width: 0px; } to { width: 190px; } }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes hideCursor { to { opacity: 0; visibility: hidden; } }
+
+      @keyframes type1 { from { width: 0px; } to { width: 120px; } }
+      @keyframes type2 { from { width: 0px; } to { width: 155px; } }
+      @keyframes type3 { from { width: 0px; } to { width: 200px; } }
+      @keyframes type4 { from { width: 0px; } to { width: 92px; } }
+    </style>
+
+    <clipPath id="windowClip">
+      <rect x="1" y="1" width="698" height="468" rx="8" ry="8" />
+    </clipPath>
+    <clipPath id="clipCmd1"><rect x="148" y="110" height="20" class="cmd-1" /></clipPath>
+    <clipPath id="clipCmd2"><rect x="148" y="182" height="20" class="cmd-2" /></clipPath>
+    <clipPath id="clipCmd3"><rect x="148" y="254" height="20" class="cmd-3" /></clipPath>
+    <clipPath id="clipCmd4"><rect x="148" y="326" height="20" class="cmd-4" /></clipPath>
+  </defs>
+
+  <g clip-path="url(#windowClip)">
+    <!-- Terminal Background -->
+    <rect x="1" y="1" width="698" height="468" rx="8" ry="8" class="bg-window" />
+
+    <!-- Header Bar -->
+    <rect x="1" y="1" width="698" height="35" class="bg-header" />
+    <line x1="1" y1="36" x2="699" y2="36" class="border-line" />
+
+    <!-- Window Dots -->
+    <circle cx="18" cy="18.5" r="4.5" fill="#ff5b56" />
+    <circle cx="33" cy="18.5" r="4.5" fill="#e5b64a" />
+    <circle cx="48" cy="18.5" r="4.5" fill="#42c96b" />
+    <text x="350" y="22" class="font-mono header-title">TERMINAL — LINUX</text>
+
+    <!-- Brand & Subtitle -->
+    <text x="20" y="62" class="font-mono brand">@hasyim56</text>
+    <text x="20" y="76" class="font-mono sub">LIFE SYSTEM / VERSION 2.0</text>
+
+    <!-- Line 1: Initializing -->
+    <text x="20" y="102" class="font-mono info line-1">Initializing life system...</text>
+
+    <!-- Command 1: npm install life -->
+    <g class="line-2">
+      <text x="20" y="122" class="font-mono prompt">hasyim56@linux:~$ </text>
+      <text x="148" y="122" class="font-mono command" clip-path="url(#clipCmd1)">npm install life</text>
+    </g>
+    <text x="20" y="140" class="font-mono info load-1-lbl">Installing life</text>
+    <text x="20" y="140" class="font-mono success load-1-done">✔ Installing life completed</text>
+    <g class="load-1-lbl">
+      <rect x="20" y="146" width="190" height="3" fill="#222222" />
+      <rect x="20" y="146" height="3" fill="#48d879" class="bar-1" />
+    </g>
+    <text x="20" y="162" class="font-mono success ok-1">+ life installed successfully</text>
+
+    <!-- Command 2: npm install happiness -->
+    <g class="line-3">
+      <text x="20" y="194" class="font-mono prompt">hasyim56@linux:~$ </text>
+      <text x="148" y="194" class="font-mono command" clip-path="url(#clipCmd2)">npm install happiness</text>
+    </g>
+    <text x="20" y="212" class="font-mono info load-2-lbl">Installing happiness</text>
+    <text x="20" y="212" class="font-mono success load-2-done">✔ Installing happiness completed</text>
+    <g class="load-2-lbl">
+      <rect x="20" y="218" width="190" height="3" fill="#222222" />
+      <rect x="20" y="218" height="3" fill="#48d879" class="bar-2" />
+    </g>
+    <text x="20" y="234" class="font-mono success ok-2">+ happiness installed</text>
+
+    <!-- Command 3: npm uninstall life-problems -->
+    <g class="line-4">
+      <text x="20" y="266" class="font-mono prompt">hasyim56@linux:~$ </text>
+      <text x="148" y="266" class="font-mono command" clip-path="url(#clipCmd3)">npm uninstall life-problems</text>
+    </g>
+    <text x="20" y="284" class="font-mono info load-3-lbl">Removing life-problems</text>
+    <text x="20" y="284" class="font-mono success load-3-done">✔ Removing life-problems completed</text>
+    <g class="load-3-lbl">
+      <rect x="20" y="290" width="190" height="3" fill="#222222" />
+      <rect x="20" y="290" height="3" fill="#48d879" class="bar-3" />
+    </g>
+    <text x="20" y="306" class="font-mono success ok-3">✔ Problems removed successfully</text>
+
+    <!-- Command 4: npm run life -->
+    <g class="line-5">
+      <text x="20" y="338" class="font-mono prompt">hasyim56@linux:~$ </text>
+      <text x="148" y="338" class="font-mono command" clip-path="url(#clipCmd4)">npm run life</text>
+    </g>
+    <text x="20" y="355" class="font-mono info out-1">------------------------------</text>
+    <text x="20" y="370" class="font-mono success out-2">[ OK ] DREAMS: LOADED</text>
+    <text x="20" y="385" class="font-mono success out-3">[ OK ] HAPPINESS: ENABLED</text>
+    <text x="20" y="400" class="font-mono success out-4">[ OK ] NEGATIVITY: DISABLED</text>
+
+    <text x="20" y="415" class="font-mono info out-5">------------------------------</text>
+    <text x="20" y="430" class="font-mono success out-6">LIFE IS RUNNING SUCCESSFULLY. Keep going, @hasyim56.</text>
+
+    <!-- Blinking Terminal Cursor -->
+    <rect x="398" y="420" width="7" height="12" class="cursor" />
+
+    <!-- Footer -->
+    <line x1="20" y1="444" x2="680" y2="444" class="footer-line" />
+    <text x="20" y="458" class="font-mono footer-text">USER: @hasyim56 | SYSTEM: <tspan class="footer-online">ONLINE</tspan></text>
+  </g>
+</svg>
