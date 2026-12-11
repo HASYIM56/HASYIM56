@@ -1,6 +1,6 @@
 <div align="center">
 ​<!-- Seamless Top JPG Banner -->
-<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80" alt="Hasyim Tech Banner" width="100%" height="175" style="object-fit: cover; display: block; border-radius: 12px 12px 0 0;" />
+<img src="H56_main.jpg?auto=format&fit=crop&w=1400&q=80" alt="Hasyim Tech Banner" width="100%" height="175" style="object-fit: cover; display: block; border-radius: 12px 12px 0 0;" />
 ​<!-- Compact Dark Translucent Stacked Header & Social Card Connected Directly Below Banner -->
 <table width="100%" cellpadding="14" cellspacing="0" bgcolor="#0d1117" style="margin-top: -4px; border-collapse: collapse; border-radius: 0 0 12px 12px; background-color: rgba(13, 17, 23, 0.88); border: 1px solid #30363d;">
 <tr>
