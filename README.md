@@ -1,4 +1,5 @@
-![HASYIM56](./h56.svg)
+<img src="./h56.svg" alt="HASYIM56" width="100%">
+
 
 
 <tr>
