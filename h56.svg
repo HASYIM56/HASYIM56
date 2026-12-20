@@ -1,100 +1,255 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="HASYIM56">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="100%" height="100%">
   <defs>
-    <radialGradient id="bgVignette" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#0d0d0d"/>
-      <stop offset="100%" stop-color="#000000"/>
-    </radialGradient>
+    <style>
+      /* Font lokal (jika di-host di server/browser yang mengizinkan @font-face) */
+      @font-face {
+        font-family: 'FredokaLocal';
+        src: url('./fonts/Fredoka-Bold.woff2') format('woff2'),
+             url('./fonts/Fredoka-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'OutfitLocal';
+        src: url('./fonts/Outfit-Regular.woff2') format('woff2'),
+             url('./fonts/Outfit-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      /* Fallback font lokal bawaan OS / browser (tanpa request eksternal) */
+      .heading-text {
+        font-family: 'FredokaLocal', 'Fredoka', 'Arial Rounded MT Bold', 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif;
+        font-size: 112px;
+        font-weight: 700;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .heading-shadow { fill: #333333; }
+      .heading-stroke { fill: none; stroke: #888888; stroke-width: 1.5; }
+      .heading-main { fill: #ffffff; }
+      .desc-text {
+        font-family: 'OutfitLocal', 'Outfit', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        fill: #aaaaaa;
+        letter-spacing: 0.8px;
+        text-anchor: middle;
+      }
+
+      /* ICON FLOAT */
+      .float-1 { animation: floatIcon 5s ease-in-out -0.5s infinite; transform-origin: center; }
+      .float-2 { animation: floatIcon 5s ease-in-out -2.0s infinite; transform-origin: center; }
+      .float-3 { animation: floatIcon 5s ease-in-out -1.0s infinite; transform-origin: center; }
+      .float-4 { animation: floatIcon 5s ease-in-out -3.0s infinite; transform-origin: center; }
+      .float-5 { animation: floatIcon 5s ease-in-out -1.8s infinite; transform-origin: center; }
+      .float-6 { animation: floatIcon 5s ease-in-out -2.5s infinite; transform-origin: center; }
+
+      @keyframes floatIcon {
+        0%, 100% { transform: translateY(0px) rotate(-5deg); opacity: 0.45; }
+        50% { transform: translateY(-16px) rotate(6deg); opacity: 0.9; }
+      }
+
+      /* ICON PULSE BORDER */
+      .icon-pulse {
+        fill: none;
+        stroke: rgba(255,255,255,0.2);
+        stroke-width: 1.2;
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: iconPulse 3s infinite;
+      }
+      @keyframes iconPulse {
+        0%, 75%, 100% { opacity: 0; transform: scale(0.8); }
+        80% { opacity: 0.6; transform: scale(1.3); }
+        85% { opacity: 0; transform: scale(1); }
+      }
+
+      /* CONTENT SHAKE */
+      .content-shake { animation: contentShake 0.16s infinite steps(2); }
+      @keyframes contentShake {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(-2px, 1px); }
+        50% { transform: translate(2px, -1px); }
+        75% { transform: translate(-1px, -2px); }
+        100% { transform: translate(0, 0); }
+      }
+
+      /* LETTER SHAKE */
+      .l1 { animation: letterShake 0.13s infinite steps(2); transform-box: fill-box; transform-origin: center; }
+      .l2 { animation: letterShake 0.10s infinite steps(2); transform-box: fill-box; transform-origin: center; }
+      .l3 { animation: letterShake 0.19s infinite steps(2); transform-box: fill-box; transform-origin: center; }
+      .l4 { animation: letterShake 0.10s infinite steps(2); transform-box: fill-box; transform-origin: center; }
+      .l5 { animation: letterShake 0.13s infinite steps(2); transform-box: fill-box; transform-origin: center; }
+      .l6 { animation: letterShake 0.19s infinite steps(2); transform-box: fill-box; transform-origin: center; }
+      .l7 { animation: letterShake 0.13s infinite steps(2); transform-box: fill-box; transform-origin: center; }
+      .l8 { animation: letterShake 0.10s infinite steps(2); transform-box: fill-box; transform-origin: center; }
+
+      @keyframes letterShake {
+        0% { transform: translate(0, 0); }
+        20% { transform: translate(-3px, 2px) skewX(3deg); }
+        40% { transform: translate(3px, -2px) skewX(-3deg); }
+        60% { transform: translate(-2px, -1px); }
+        80% { transform: translate(2px, 2px); }
+        100% { transform: translate(0, 0); }
+      }
+
+      /* SLICE GLITCH */
+      .slice-1 { animation: sliceGlitch1 0.25s infinite steps(2); }
+      .slice-2 { animation: sliceGlitch2 0.25s infinite steps(2); }
+      @keyframes sliceGlitch1 {
+        0% { transform: translateX(0); opacity: 0.9; }
+        25% { transform: translateX(7px); opacity: 0.8; }
+        50% { transform: translateX(-8px); opacity: 0.95; }
+        75% { transform: translateX(5px); opacity: 0.85; }
+        100% { transform: translateX(0); opacity: 0.9; }
+      }
+      @keyframes sliceGlitch2 {
+        0% { transform: translateX(0); opacity: 0.85; }
+        25% { transform: translateX(-6px); opacity: 0.9; }
+        50% { transform: translateX(8px); opacity: 0.8; }
+        75% { transform: translateX(-5px); opacity: 0.95; }
+        100% { transform: translateX(0); opacity: 0.85; }
+      }
+
+      /* DESCRIPTION SHAKE */
+      .desc-shake { animation: textShake 0.2s infinite steps(2); }
+      @keyframes textShake {
+        0%, 100% { transform: translate(0, 0); }
+        25% { transform: translate(-1px, 1px); }
+        50% { transform: translate(1px, -1px); }
+        75% { transform: translate(-1px, -1px); }
+      }
+
+      /* HORIZONTAL GLITCH LINE */
+      .glitch-line { animation: lineMove 4s infinite steps(2); }
+      @keyframes lineMove {
+        0%, 75%, 100% { transform: translateX(-1000px); opacity: 0; }
+        80% { transform: translateX(1200px); opacity: 0.8; }
+        81% { transform: translateX(-1000px); opacity: 0; }
+      }
+
+      /* SCREEN GLITCH FLASH */
+      .screen-glitch { animation: screenGlitch 4s infinite steps(1); }
+      @keyframes screenGlitch {
+        0%, 80%, 100% { opacity: 0; }
+        81% { opacity: 0.14; transform: translate(-7px, 2px); }
+        81.5% { opacity: 0.22; transform: translate(9px, -3px); }
+        82% { opacity: 0; transform: translate(-3px, 1px); }
+        82.5% { opacity: 0.16; transform: translate(4px, 0); }
+        83% { opacity: 0; transform: translate(0, 0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+
     <clipPath id="sliceClip">
-      <rect x="360" y="475" width="1200" height="36"/>
+      <rect x="0" y="195" width="1200" height="28" />
     </clipPath>
   </defs>
 
-  <!-- Background -->
-  <rect x="0" y="0" width="1920" height="1080" fill="url(#bgVignette)"/>
+  <rect width="1200" height="450" fill="#000000" />
 
-  <!-- Floating Tech Icons (Pure SVG attributes, GitHub README safe) -->
-  <g id="floating-icons" opacity="0.72">
-    <!-- GITHUB -->
-    <g transform="translate(326, 238) rotate(-5)">
-      <g transform="scale(4)">
-        <path fill="#ffffff" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1 1.76.82 2.1 1.22.9.69 1.9.49 2.36.37.1-.72.4-1.2.72-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.14 3.08-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.61 5.25-5.1 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8"/>
-      </g>
-    </g>
-
-    <!-- TERMINAL -->
-    <g transform="translate(1541, 270) rotate(5)">
-      <g transform="scale(2.16)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="6" width="42" height="36" rx="5"/>
-        <path d="M3 14h42"/>
-        <circle cx="9" cy="10" r="1.2" fill="#ffffff" stroke="none"/>
-        <circle cx="14" cy="10" r="1.2" fill="#ffffff" stroke="none"/>
-        <path d="m12 23 6 5-6 5m10 0h10"/>
-      </g>
-    </g>
-
-    <!-- DOCKER -->
-    <g transform="translate(384, 774) rotate(-4)">
-      <g transform="scale(2.03)">
-        <g fill="#ffffff">
-          <rect x="12" y="17" width="8" height="7" rx="1"/>
-          <rect x="22" y="17" width="8" height="7" rx="1"/>
-          <rect x="32" y="17" width="8" height="7" rx="1"/>
-          <rect x="22" y="8" width="8" height="7" rx="1"/>
-          <rect x="32" y="8" width="8" height="7" rx="1"/>
-          <rect x="32" y="0" width="8" height="6" rx="1"/>
-          <rect x="12" y="8" width="8" height="7" rx="1"/>
-          <path d="M3 27h45c-2 11-11 17-24 17C12 44 5 37 3 27z"/>
+  <g fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(204, 99)">
+      <g class="float-1">
+        <rect class="icon-pulse" x="-30" y="-30" width="60" height="60" rx="12" style="animation-delay:-0.5s" />
+        <g transform="translate(-24, -24) scale(2)">
+          <path fill="#ffffff" stroke="none" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1 1.76.82 2.1 1.22.9.69 1.9.49 2.36.37.1-.72.4-1.2.72-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.14 3.08-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.61 5.25-5.1 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8"/>
         </g>
-        <path d="M49 24c5-5 9-3 12-1-2 5-6 7-12 6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </g>
 
-    <!-- CODE -->
-    <g transform="translate(1488, 765) rotate(6)">
-      <g transform="scale(2.0)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m16 12-12 12 12 12M32 12l12 12-12 12M28 7l-8 34"/>
+    <g transform="translate(996, 112)">
+      <g class="float-2">
+        <rect class="icon-pulse" x="-30" y="-30" width="60" height="60" rx="12" style="animation-delay:-2s" />
+        <g transform="translate(-26, -26) scale(1.08)">
+          <rect x="3" y="6" width="42" height="36" rx="5"/>
+          <path d="M3 14h42"/>
+          <circle cx="9" cy="10" r="1.2" fill="#ffffff" stroke="none"/>
+          <circle cx="14" cy="10" r="1.2" fill="#ffffff" stroke="none"/>
+          <path d="m12 23 6 5-6 5m10 0h10"/>
+        </g>
       </g>
     </g>
 
-    <!-- LINUX -->
-    <g transform="translate(154, 515) rotate(-6)">
-      <g transform="scale(1.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 5c-8 0-10 8-10 16 0 5-6 9-4 15 1 3 6 3 10 1 3 3 9 3 12 0 4 2 9 2 10-1 2-6-4-10-4-15 0-8-2-16-10-16z"/>
-        <path d="M19 17h.1M29 17h.1M20 25c2 2 6 2 8 0"/>
+    <g transform="translate(240, 345)">
+      <g class="float-3">
+        <rect class="icon-pulse" x="-34" y="-28" width="68" height="56" rx="12" style="animation-delay:-1s" />
+        <g transform="translate(-32, -24) scale(1)">
+          <g fill="#ffffff" stroke="none">
+            <rect x="12" y="17" width="8" height="7" rx="1"/>
+            <rect x="22" y="17" width="8" height="7" rx="1"/>
+            <rect x="32" y="17" width="8" height="7" rx="1"/>
+            <rect x="22" y="8" width="8" height="7" rx="1"/>
+            <rect x="32" y="8" width="8" height="7" rx="1"/>
+            <rect x="32" y="0" width="8" height="6" rx="1"/>
+            <rect x="12" y="8" width="8" height="7" rx="1"/>
+            <path d="M3 27h45c-2 11-11 17-24 17C12 44 5 37 3 27z"/>
+          </g>
+          <path d="M49 24c5-5 9-3 12-1-2 5-6 7-12 6" fill="none" stroke="#ffffff" stroke-width="2"/>
+        </g>
       </g>
     </g>
 
-    <!-- DATABASE -->
-    <g transform="translate(1686, 505) rotate(5)">
-      <g transform="scale(1.75)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="24" cy="10" rx="16" ry="6"/>
-        <path d="M8 10v26c0 4 7 7 16 7s16-3 16-7V10"/>
-        <path d="M8 19c0 4 7 7 16 7s16-3 16-7M8 28c0 4 7 7 16 7s16-3 16-7"/>
+    <g transform="translate(960, 342)">
+      <g class="float-4">
+        <rect class="icon-pulse" x="-28" y="-28" width="56" height="56" rx="12" style="animation-delay:-3s" />
+        <g transform="translate(-24, -24) scale(1)">
+          <path d="m16 12-12 12 12 12M32 12l12 12-12 12M28 7l-8 34"/>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(96, 225)">
+      <g class="float-5">
+        <rect class="icon-pulse" x="-24" y="-24" width="48" height="48" rx="12" style="animation-delay:-1.8s" />
+        <g transform="translate(-19, -19) scale(0.8)">
+          <path d="M24 5c-8 0-10 8-10 16 0 5-6 9-4 15 1 3 6 3 10 1 3 3 9 3 12 0 4 2 9 2 10-1 2-6-4-10-4-15 0-8-2-16-10-16z"/>
+          <path d="M19 17h.1M29 17h.1M20 25c2 2 6 2 8 0"/>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(1104, 220)">
+      <g class="float-6">
+        <rect class="icon-pulse" x="-26" y="-26" width="52" height="52" rx="12" style="animation-delay:-2.5s" />
+        <g transform="translate(-21, -21) scale(0.88)">
+          <ellipse cx="24" cy="10" rx="16" ry="6"/>
+          <path d="M8 10v26c0 4 7 7 16 7s16-3 16-7V10"/>
+          <path d="M8 19c0 4 7 7 16 7s16-3 16-7M8 28c0 4 7 7 16 7s16-3 16-7"/>
+        </g>
       </g>
     </g>
   </g>
 
-  <!-- Main Heading -->
-  <g id="content">
-    <!-- Shadow -->
-    <text x="960" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="138" font-weight="700" letter-spacing="-4" fill="#333333">HASYIM56</text>
-
-    <!-- Outline offset -->
-    <text x="955" y="543" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="138" font-weight="700" letter-spacing="-4" fill="none" stroke="#888888" stroke-width="2">HASYIM56</text>
-
-    <!-- Main white text -->
-    <text x="960" y="540" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="138" font-weight="700" letter-spacing="-4" fill="#ffffff">HASYIM56</text>
-
-    <!-- Static Glitch Slice -->
-    <g clip-path="url(#sliceClip)">
-      <text x="968" y="540" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="138" font-weight="700" letter-spacing="-4" fill="#ffffff">HASYIM56</text>
+  <g class="content-shake">
+    <g>
+      <g class="heading-text heading-shadow" transform="translate(0, 5)">
+        <text x="355" y="205">H</text><text x="435" y="205">A</text><text x="510" y="205">S</text><text x="585" y="205">Y</text>
+        <text x="645" y="205">I</text><text x="712" y="205">M</text><text x="795" y="205">5</text><text x="868" y="205">6</text>
+      </g>
+      <g class="heading-text heading-stroke" transform="translate(-4, 3)">
+        <text class="l1" x="355" y="205">H</text><text class="l2" x="435" y="205">A</text><text class="l3" x="510" y="205">S</text><text class="l4" x="585" y="205">Y</text>
+        <text class="l5" x="645" y="205">I</text><text class="l6" x="712" y="205">M</text><text class="l7" x="795" y="205">5</text><text class="l8" x="868" y="205">6</text>
+      </g>
+      <g class="heading-text heading-main">
+        <text class="l1" x="355" y="205">H</text><text class="l2" x="435" y="205">A</text><text class="l3" x="510" y="205">S</text><text class="l4" x="585" y="205">Y</text>
+        <text class="l5" x="645" y="205">I</text><text class="l6" x="712" y="205">M</text><text class="l7" x="795" y="205">5</text><text class="l8" x="868" y="205">6</text>
+      </g>
+      <g clip-path="url(#sliceClip)" class="heading-text heading-main">
+        <text class="slice-1" x="355" y="205">H</text><text class="slice-2" x="435" y="205">A</text><text class="slice-1" x="510" y="205">S</text><text class="slice-2" x="585" y="205">Y</text>
+        <text class="slice-1" x="645" y="205">I</text><text class="slice-2" x="712" y="205">M</text><text class="slice-1" x="795" y="205">5</text><text class="slice-2" x="868" y="205">6</text>
+      </g>
     </g>
-
-    <!-- Description -->
-    <text x="960" y="612" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" letter-spacing="1" fill="#aaaaaa">People who are interested in the world of technology</text>
+    <g class="desc-shake">
+      <text class="desc-text" x="600" y="295">People who are interested in the world of technology</text>
+    </g>
   </g>
 
-  <!-- Subtle Horizontal Glitch Line -->
-  <rect x="220" y="345" width="1480" height="2" fill="#ffffff" opacity="0.28"/>
+  <rect class="glitch-line" x="0" y="144" width="960" height="2" fill="#ffffff" />
+  <rect class="screen-glitch" x="0" y="0" width="1200" height="450" fill="#ffffff" />
 </svg>
