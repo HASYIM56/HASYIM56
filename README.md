@@ -1,8 +1,5 @@
-<div align="center">
-​<!-- Animated Linux Terminal Banner (Upload terminal-banner.svg to your repo root) -->
-<img src="./Animated Linux Terminal Banner.svg" alt="@hasyim56 - Terminal" width="100%" />
-​<!-- Compact Dark Translucent Stacked Header & Social Card Connected Directly Below Terminal -->
-<table width="100%" cellpadding="14" cellspacing="0" bgcolor="#0d1117">
+![HASYIM56](./h56.svg)
+
 <tr>
 <td align="center">
 <h1>💫 Hi, I'm Hasyim!</h1>
